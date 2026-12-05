@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoria Educacional Promover | Matemática II 6º Ano</title>
+<style>
+:root{
+  --paper:#FBF6EC; --paper2:#F4ECDB; --ink:#1C2A4A; --muted:#5D6681;
+  --c:#2A7F62; --cs:#DDF0E6; --acc:#D9502B; --acc-soft:#FBE3D9;
+  --ok:#2E8B57; --ok-soft:#DFF2E6; --bad:#C0392B; --bad-soft:#F9DEDA;
+  --gold:#E9A820; --gold-soft:#FFF1CC; --line:#E2D7C1;
+  --display:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --body:"Trebuchet MS","Gill Sans","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,246,236,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.15rem;text-decoration:none;color:inherit}
+.brand .seal{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-size:1.2rem}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{font:inherit;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;transition:.15s;color:var(--ink)}
+nav.tabs button:hover{transform:translateY(-1px)}
+nav.tabs button.on{background:var(--ink);color:#fff}
+
+.hero{padding:44px 0 30px}
+.kicker{display:inline-block;background:var(--gold-soft);border:1.5px dashed var(--gold);padding:3px 12px;border-radius:6px;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-family:var(--display);font-size:clamp(2rem,5vw,3.3rem);line-height:1.06;margin:14px 0 10px}
+.hero h1 em{font-style:italic;color:var(--c)}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:660px;margin:0}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.heroArt{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--c);padding:10px}
+.heroArt svg{width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--cs);color:var(--c);font-weight:700;border-radius:999px;padding:4px 12px;font-size:.9rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.subj{position:relative;border:2px solid var(--ink);border-radius:16px;padding:22px;background:#fff;box-shadow:6px 6px 0 var(--ink);cursor:pointer;transition:.18s;text-align:left;font:inherit;color:inherit}
+.subj:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.subj.a{background:var(--cs)} .subj.b{background:var(--gold-soft)}
+.subj h3{font-family:var(--display);font-size:1.45rem;margin:6px 0}
+.subj .tag{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--c)}
+.subj ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+.subj .big{position:absolute;right:18px;top:12px;font-family:var(--display);font-size:2.6rem;font-weight:700;color:var(--c)}
+
+section.view{display:none;padding:26px 0 90px}
+section.view.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sechead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sechead h2{font-family:var(--display);font-size:2rem;margin:0}
+.subtabs{display:flex;gap:6px}
+.subtabs button{font:inherit;font-weight:700;border:2px solid var(--ink);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.subtabs button.on{background:var(--gold)}
+
+.gold{border:2.5px solid var(--gold);background:var(--gold-soft);border-radius:14px;padding:18px 20px;margin:10px 0 20px}
+.gold h4{margin:0 0 8px;font-family:var(--display);font-size:1.25rem}
+.gold ol{margin:0;padding-left:20px}
+.gold li{margin:5px 0}
+table.tb{border-collapse:collapse;width:100%;font-size:.95rem;margin-top:6px;background:#fff}
+table.tb th,table.tb td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.tb th{background:var(--paper2)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.toc a{text-decoration:none;color:inherit;font-weight:700;font-size:.88rem;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;background:#fff;transition:.15s}
+.toc a:hover{background:var(--ink);color:#fff}
+.toc a b{display:inline-block;margin-right:5px;color:var(--c)}
+.toc a:hover b{color:var(--gold)}
+.lesson{background:#fff;border:2px solid var(--ink);border-radius:18px;margin:0 0 28px;overflow:hidden;box-shadow:6px 6px 0 var(--c);scroll-margin-top:80px}
+.lh{display:flex;gap:16px;align-items:center;padding:18px 22px;background:var(--cs);border-bottom:2px solid var(--ink)}
+.lnum{font-family:var(--display);font-size:2.6rem;font-weight:700;color:var(--c);line-height:1;min-width:56px}
+.lh small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--c)}
+.lh h3{font-family:var(--display);font-size:1.55rem;margin:2px 0}
+.lh p{margin:0;color:var(--muted)}
+.lb{padding:20px 22px;display:grid;gap:18px}
+.lab{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:var(--c);margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.lab::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+.idea{font-size:1.04rem;margin:0}
+.fbig{font-family:var(--display);font-size:clamp(1.15rem,2.6vw,1.5rem);text-align:center;background:var(--paper);border:2px dashed var(--c);border-radius:12px;padding:14px 10px;margin:4px 0 10px;overflow-x:auto;line-height:1.6}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:.95rem}
+.legend dt{font-family:var(--display);font-weight:700;color:var(--c);text-align:right}
+.legend dd{margin:0}
+.figbox{background:var(--paper);border-radius:12px;padding:10px;text-align:center;margin:0}
+.figbox svg{max-width:100%;height:auto}
+.figbox figcaption{font-size:.85rem;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:8px}
+ol.steps li{counter-increment:s;position:relative;padding:8px 12px 8px 46px;background:var(--paper);border-radius:10px}
+ol.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.worked{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.worked .wq{background:var(--gold-soft);padding:12px 16px;border-bottom:2px solid var(--ink)}
+.worked .wq b.tag{display:inline-block;background:var(--ink);color:var(--gold);border-radius:5px;padding:1px 8px;font-size:.78rem;letter-spacing:.05em;margin-right:6px}
+.worked .wf{text-align:center;padding:8px 0 0}
+.worked .wf svg{max-width:260px;width:100%;height:auto}
+.worked ol.ws{list-style:none;margin:0;padding:12px 16px;display:grid;gap:8px}
+.worked ol.ws li{display:none;padding:8px 12px;border-left:4px solid var(--c);background:var(--paper);border-radius:0 8px 8px 0;animation:rise .3s}
+.worked ol.ws li.on{display:block}
+.worked ol.ws li i.k{font-style:normal;font-weight:700;color:var(--c);margin-right:4px}
+.worked ol.ws li.ans{border-left-color:var(--ok);background:var(--ok-soft);font-weight:700}
+.wctl{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}
+.wctl button{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer;background:var(--c);color:#fff}
+.wctl button.alt{background:#fff;color:var(--ink)}
+.wctl button[disabled]{opacity:.4;cursor:default}
+.trap{background:var(--bad-soft);border-radius:10px;padding:10px 14px;font-size:.96rem}
+.trap b:first-child{color:var(--bad)}
+.tip{background:var(--ok-soft);border-radius:10px;padding:10px 14px;font-size:.96rem}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp>div{border-radius:12px;padding:12px 14px;background:var(--paper)}
+.cmp h5{margin:0 0 4px;font-family:var(--display);font-size:1.1rem}
+.cmp svg{max-width:100%;width:100%;height:auto;display:block;margin:4px auto}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:1px 3px;font-size:.9em;line-height:1.2;white-space:nowrap}
+.fr>span{padding:0 3px}
+.fr>span:first-child{border-bottom:1.6px solid currentColor}
+.fr .fr{font-size:.9em;margin:1px}
+.q .stem,.expl,.opt,.lb,.hint,.gold{line-height:1.9}
+
+.qbar{position:sticky;top:62px;z-index:10;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.qbar select,.qbar button{font:inherit;border:1.5px solid var(--ink);border-radius:8px;padding:5px 9px;background:var(--paper);cursor:pointer;color:var(--ink)}
+.qbar button.pri{background:var(--ink);color:#fff;font-weight:700}
+.prog{flex:1;min-width:160px}
+.prog .bar{height:10px;border-radius:99px;background:var(--paper2);overflow:hidden;border:1px solid var(--line)}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .3s}
+.prog small{color:var(--muted)}
+.score{font-family:var(--display);font-weight:700;font-size:1.2rem;white-space:nowrap}
+.q{background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.q .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.q .meta span{padding:2px 8px;border-radius:5px;background:var(--paper2)}
+.q .meta .lv-F{background:var(--ok-soft);color:var(--ok)}
+.q .meta .lv-M{background:var(--gold-soft);color:#8a6100}
+.q .meta .lv-D{background:var(--bad-soft);color:var(--bad)}
+.q .meta .rz{background:var(--cs);color:var(--c)}
+.q .stem{font-size:1.04rem}
+.q .stem b.n{font-family:var(--display);font-size:1.15rem;margin-right:4px}
+.q .fig{margin:10px 0;text-align:center}
+.q .fig svg{max-width:300px;width:100%;height:auto}
+.q .fig.wide svg{max-width:620px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:.12s;color:inherit}
+.opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(2px)}
+.opt .L{font-weight:700;min-width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ink);font-size:.85rem}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)} .opt.right .L{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)} .opt.wrong .L{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.expl{display:none;margin-top:12px;border-top:2px dashed var(--line);padding-top:10px;font-size:.96rem}
+.expl.on{display:block;animation:rise .25s}
+.expl .verdict{font-weight:700}
+.expl .verdict.ok{color:var(--ok)} .expl .verdict.no{color:var(--bad)}
+.hintbtn{font:inherit;font-size:.85rem;border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;margin-top:8px}
+.hint{display:none;font-size:.92rem;background:var(--gold-soft);border-radius:8px;padding:6px 10px;margin-top:6px}
+.hint.on{display:block}
+.result{display:none;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:24px;box-shadow:6px 6px 0 var(--ink);margin-top:20px}
+.result.on{display:block}
+.result h3{font-family:var(--display);font-size:1.8rem;margin:0 0 6px}
+.result .bytopic{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:14px;text-align:left}
+.result .bytopic div{background:var(--paper);border-radius:8px;padding:8px 10px;font-size:.92rem}
+footer{border-top:2px solid var(--ink);padding:18px 0 70px;font-size:.9rem;color:var(--muted)}
+@media (max-width:760px){.cards,.two,.cmp,.heroGrid{grid-template-columns:minmax(0,1fr)}.qbar{top:104px}.lnum{font-size:2rem;min-width:40px}}
+@media print{header.top,.qbar,.hintbtn,nav,.wctl{display:none!important}section.view{display:block!important}.expl,.hint,.worked ol.ws li{display:block!important}.q,.lesson{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" onclick="go('home');return false"><span class="seal">P</span>Mentoria Educacional Promover</a>
+  <nav class="tabs">
+    <button data-v="home" class="on" onclick="go('home')">Início</button>
+    <button data-v="teo" onclick="go('mat','teo')">📘 Teoria</button>
+    <button data-v="qst" onclick="go('mat','qst')">✏️ Questões</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section class="view on" id="home">
+  <div class="hero">
+    <div class="heroGrid">
+      <div>
+        <span class="kicker">6º Ano · Ensino Fundamental II · Matemática II</span>
+        <h1>Círculos, poliedros e <em>o jeito certo de pensar</em> em cada questão.</h1>
+        <p class="lead">Aprenda a diferença entre círculo e circunferência, calcule o contorno com π, use a Relação de Euler e conheça os 5 Sólidos de Platão. Cada lição tem exemplo resolvido passo a passo, e as questões são corrigidas na hora.</p>
+        <div class="chips"><span class="chip">Círculo × Circunferência</span><span class="chip">Raio e Diâmetro</span><span class="chip">Comprimento (π)</span><span class="chip">Relação de Euler</span><span class="chip">Sólidos de Platão</span></div>
+      </div>
+      <div class="heroArt" id="heroArt"></div>
+    </div>
+    <div class="cards">
+      <button class="subj a" onclick="go('mat','teo')"><span class="big" id="cntL">8</span><span class="tag">Teoria</span><h3>Lições com exemplo resolvido</h3>
+        <ul><li>A ideia, a fórmula e o que significa cada letra</li><li>Passo a passo para usar</li><li>Pegadinhas e macetes de prova</li></ul></button>
+      <button class="subj b" onclick="go('mat','qst')"><span class="big" id="cntQ">38</span><span class="tag">Questões</span><h3>Treino com correção na hora</h3>
+        <ul><li>Fáceis, médias e desafios</li><li>Dica e resolução explicada em cada uma</li><li>Nota final e assuntos para revisar</li></ul></button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="mat">
+  <div class="sechead"><h2>Matemática II · 6º Ano</h2>
+    <div class="subtabs"><button id="st-teo" class="on" onclick="sub('teo')">📘 Teoria</button><button id="st-qst" onclick="sub('qst')">✏️ Questões</button></div></div>
+  <div id="mat-teo"></div>
+  <div id="mat-qst" style="display:none"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Mentoria Educacional Promover · Contato: (85) 99262‑1003 · Matemática II · 6º Ano.</div></footer>
+
+<script>
+// ===== Figuras SVG =====
+const fr = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const F = (() => {
+  const ink = '#1C2A4A', acc = '#D9502B', G = '#2A7F62', soft = '#DDF0E6', soft2 = '#C4E4D3';
+  const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${acc}"/></marker></defs>`;
+  const t = (x, y, s, c = ink, a = 'middle', sz = 15) => s ? `<text x="${x}" y="${y}" fill="${c}" font-family="Trebuchet MS,sans-serif" font-size="${sz}" font-weight="700" text-anchor="${a}">${s}</text>` : '';
+  const svg = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${defs}${inner}</svg>`;
+  const P = (a, cx, cy, r) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+
+  // Circunferência / círculo com elementos
+  function circ(o = {}) {
+    const cx = 120, cy = 100, R = 75; let g = '';
+    g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${o.fill ? soft : '#fff'}" stroke="${ink}" stroke-width="3"/>`;
+    if (o.spokes) for (let k = 0; k < 4; k++) { const [x, y] = P(k * Math.PI / 4, cx, cy, R); const [x2, y2] = P(k * Math.PI / 4 + Math.PI, cx, cy, R); g += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#9AA3B8" stroke-width="1.5"/>`; }
+    if (o.d) g += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${acc}" stroke-width="3" stroke-dasharray="7 4"/>` + t(cx, cy - 10, o.d, acc);
+    if (o.r) g += `<line x1="${cx}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${acc}" stroke-width="3"/>` + t(cx + R / 2, cy - 10, o.r, acc);
+    if (o.chord) { const [x1, y1] = P(2.45, cx, cy, R), [x2, y2] = P(0.35, cx, cy, R); g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${G}" stroke-width="3"/>` + t((x1 + x2) / 2, (y1 + y2) / 2 - 8, o.chord, G); }
+    if (o.q9) {
+      const A = P(1.05, cx, cy, R), B = P(3.5, cx, cy, R), C = P(0.36, cx, cy, R);
+      g += `<line x1="${cx}" y1="${cy}" x2="${A[0]}" y2="${A[1]}" stroke="${acc}" stroke-width="3"/><line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="${G}" stroke-width="3"/>`;
+      [[A, 'A', 10, -6], [B, 'B', -14, 10], [C, 'C', 14, 0]].forEach(([p, n, dx, dy]) => g += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${ink}"/>` + t(p[0] + dx, p[1] + dy, n));
+    }
+    if (o.O !== false) g += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${ink}"/>` + t(cx, cy + 22, o.cname || 'centro', ink, 'middle', 13);
+    if (o.label) g += t(cx, 196, o.label, ink);
+    return svg(240, o.label ? 205 : 185, g);
+  }
+  // Circunferência ao lado de círculo
+  function pair(l1 = 'Figura I', l2 = 'Figura II', marks = false) {
+    let g = `<circle cx="80" cy="85" r="60" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="240" cy="85" r="60" fill="${soft2}" stroke="${ink}" stroke-width="4"/>`;
+    if (marks) g += `<circle cx="80" cy="85" r="4" fill="${ink}"/>${t(80, 107, 'centro', ink, 'middle', 12)}<line x1="80" y1="85" x2="140" y2="85" stroke="${acc}" stroke-width="3"/>${t(110, 78, 'raio', acc, 'middle', 13)}<circle cx="240" cy="85" r="4" fill="${ink}"/>`;
+    return svg(320, 180, g + t(80, 172, l1) + t(240, 172, l2));
+  }
+  // Cubo com elementos
+  function cube(o = {}) {
+    const f = [[50, 80], [150, 80], [150, 180], [50, 180]], dx = 50, dy = -40;
+    const b = f.map(([x, y]) => [x + dx, y + dy]);
+    let g = `<polygon points="${f.map(p => p.join(',')).join(' ')}" fill="${soft}" stroke="${ink}" stroke-width="2.5"/>`;
+    g += `<polygon points="${f[0]} ${b[0]} ${b[1]} ${f[1]}" fill="${soft2}" stroke="${ink}" stroke-width="2.5"/><polygon points="${f[1]} ${b[1]} ${b[2]} ${f[2]}" fill="#B2D8C4" stroke="${ink}" stroke-width="2.5"/>`;
+    g += `<line x1="${b[3][0]}" y1="${b[3][1]}" x2="${b[0][0]}" y2="${b[0][1]}" stroke="${ink}" stroke-dasharray="5 4"/><line x1="${b[3][0]}" y1="${b[3][1]}" x2="${b[2][0]}" y2="${b[2][1]}" stroke="${ink}" stroke-dasharray="5 4"/><line x1="${b[3][0]}" y1="${b[3][1]}" x2="${f[3][0]}" y2="${f[3][1]}" stroke="${ink}" stroke-dasharray="5 4"/>`;
+    if (o.labels) {
+      g += `<circle cx="${b[1][0]}" cy="${b[1][1]}" r="6" fill="${acc}"/>${t(b[1][0] + 10, b[1][1] - 6, 'Vértice', acc, 'start', 14)}`;
+      g += `<line x1="${f[1][0]}" y1="${f[1][1]}" x2="${f[2][0]}" y2="${f[2][1]}" stroke="${acc}" stroke-width="5"/>${t(f[1][0] + 60, 150, 'Aresta', acc, 'start', 14)}<line x1="${f[1][0] + 4}" y1="140" x2="${f[1][0] + 56}" y2="146" stroke="${acc}" stroke-width="1.5"/>`;
+      g += t(100, 136, 'Face', G, 'middle', 14);
+    }
+    return svg(o.labels ? 300 : 220, 200, g);
+  }
+  // Prisma de base com n lados
+  function prismIn(n, o = {}) {
+    const cx = 100, cy = 160, rx = 70, ry = 24, h = o.h || 100, st = o.st ?? (n % 2 ? Math.PI / 2 : (n === 4 ? Math.PI / 4 + .2 : 0));
+    const ang = [...Array(n)].map((_, i) => st + 2 * Math.PI * i / n);
+    const B = ang.map(a => [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]), T = B.map(([x, y]) => [x, y - h]);
+    const mid = i => Math.sin(st + 2 * Math.PI * (i + .5) / n) > 0.001;
+    let fill = '', vis = '', hid = '';
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; if (mid(i)) fill += `<polygon points="${B[i]} ${B[j]} ${T[j]} ${T[i]}" fill="${i % 2 ? soft : soft2}"/>`; }
+    fill += `<polygon points="${T.map(p => p.join(',')).join(' ')}" fill="#EAF6EF" stroke="${ink}" stroke-width="2.5"/>`;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, L = `<line x1="${B[i][0]}" y1="${B[i][1]}" x2="${B[j][0]}" y2="${B[j][1]}" `;
+      if (mid(i)) vis += L + `stroke="${ink}" stroke-width="2.5"/>`; else hid += L + `stroke="${ink}" stroke-dasharray="5 4"/>`;
+      const prev = (i - 1 + n) % n, V = `<line x1="${B[i][0]}" y1="${B[i][1]}" x2="${T[i][0]}" y2="${T[i][1]}" `;
+      if (mid(i) || mid(prev)) vis += V + `stroke="${ink}" stroke-width="2.5"/>`; else hid += V + `stroke="${ink}" stroke-dasharray="5 4"/>`;
+    }
+    return hid + fill + vis;
+  }
+  function pyrIn(n, o = {}) {
+    const cx = 100, cy = 165, rx = 75, ry = 24, ap = [100, o.top || 25], st = o.st ?? (n % 2 ? Math.PI / 2 : (n === 4 ? Math.PI / 4 + .2 : 0));
+    const ang = [...Array(n)].map((_, i) => st + 2 * Math.PI * i / n);
+    const B = ang.map(a => [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
+    const mid = i => Math.sin(st + 2 * Math.PI * (i + .5) / n) > 0.001;
+    let fill = '', vis = '', hid = '';
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, prev = (i - 1 + n) % n;
+      if (mid(i)) fill += `<polygon points="${B[i]} ${B[j]} ${ap}" fill="${i % 2 ? soft : soft2}"/>`;
+      const L = `<line x1="${B[i][0]}" y1="${B[i][1]}" x2="${B[j][0]}" y2="${B[j][1]}" `;
+      if (mid(i)) vis += L + `stroke="${ink}" stroke-width="2.5"/>`; else hid += L + `stroke="${ink}" stroke-dasharray="5 4"/>`;
+      const E = `<line x1="${B[i][0]}" y1="${B[i][1]}" x2="${ap[0]}" y2="${ap[1]}" `;
+      if (mid(i) || mid(prev)) vis += E + `stroke="${ink}" stroke-width="2.5"/>`; else hid += E + `stroke="${ink}" stroke-dasharray="5 4"/>`;
+    }
+    return hid + fill + vis;
+  }
+  const coneIn = () => `<path d="M30,165 A70,22 0 0 0 170,165 L100,25 Z" fill="${soft2}" stroke="${ink}" stroke-width="2.5"/><path d="M30,165 A70,22 0 0 1 170,165" fill="none" stroke="${ink}" stroke-dasharray="5 4"/>`;
+  const cylIn = () => `<path d="M35,55 L35,160 A65,20 0 0 0 165,160 L165,55" fill="${soft2}" stroke="${ink}" stroke-width="2.5"/><ellipse cx="100" cy="55" rx="65" ry="20" fill="#EAF6EF" stroke="${ink}" stroke-width="2.5"/><path d="M35,160 A65,20 0 0 1 165,160" fill="none" stroke="${ink}" stroke-dasharray="5 4"/>`;
+  const sphIn = () => `<circle cx="100" cy="105" r="72" fill="${soft2}" stroke="${ink}" stroke-width="2.5"/><path d="M28,105 A72,20 0 0 0 172,105" fill="none" stroke="${ink}" stroke-width="1.6"/><path d="M28,105 A72,20 0 0 1 172,105" fill="none" stroke="${ink}" stroke-dasharray="5 4"/><ellipse cx="75" cy="78" rx="16" ry="10" fill="#fff" opacity=".6"/>`;
+  const cubeIn = () => `<g transform="translate(0,6) scale(.92)">${cube().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
+  const one = (inner, cap) => svg(200, cap ? 215 : 195, inner + (cap ? t(100, 208, cap) : ''));
+  const prism = (n, cap) => one(prismIn(n), cap);
+  const pyr = (n, cap, o) => one(pyrIn(n, o), cap);
+  const cone = cap => one(coneIn(), cap), cyl = cap => one(cylIn(), cap), sph = cap => one(sphIn(), cap);
+  function lineup(items) {
+    return svg(items.length * 200, 225, items.map(([inner, cap], i) => `<g transform="translate(${i * 200},0)">${inner}${t(100, 215, cap)}</g>`).join(''));
+  }
+  const IN = { prism: n => prismIn(n), pyr: n => pyrIn(n), cone: coneIn, cyl: cylIn, sph: sphIn, cube: cubeIn };
+  // Roda de bicicleta / pista
+  function wheel(o = {}) {
+    let g = `<circle cx="120" cy="95" r="78" fill="none" stroke="${ink}" stroke-width="9"/><circle cx="120" cy="95" r="70" fill="none" stroke="#9AA3B8" stroke-width="2"/>`;
+    for (let k = 0; k < 12; k++) { const [x, y] = P(k * Math.PI / 6, 120, 95, 70); g += `<line x1="120" y1="95" x2="${x}" y2="${y}" stroke="#9AA3B8" stroke-width="1.3"/>`; }
+    g += `<circle cx="120" cy="95" r="6" fill="${ink}"/>`;
+    if (o.r) g += `<line x1="120" y1="95" x2="198" y2="95" stroke="${acc}" stroke-width="3"/>` + t(160, 87, o.r, acc);
+    return svg(240, 185, g);
+  }
+  return { circ, pair, cube, prism, pyr, cone, cyl, sph, lineup, IN, wheel, svg, t };
+})();
+</script>
+
+<script>
+// ===== Montador das lições =====
+function lesson(L, n) {
+  const num = String(n).padStart(2, '0');
+  const left = `
+    ${L.idea ? `<div><p class="lab">💡 A ideia</p><p class="idea">${L.idea}</p></div>` : ''}
+    ${L.formula ? `<div><p class="lab">📐 ${L.flabel || 'A fórmula'}</p><div class="fbig">${L.formula}</div>
+      ${L.legend ? `<dl class="legend">${L.legend.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}</div>` : ''}
+    ${L.extra || ''}`;
+  const right = L.fig ? `<figure class="figbox">${L.fig}${L.figcap ? `<figcaption>${L.figcap}</figcaption>` : ''}</figure>` : '';
+  const ex = L.ex ? `<div><p class="lab">✍️ Exemplo resolvido</p><div class="worked">
+      <div class="wq"><b class="tag">QUESTÃO</b>${L.ex.q}</div>
+      ${L.ex.fig ? `<div class="wf">${L.ex.fig}</div>` : ''}
+      <ol class="ws">${L.ex.steps.map(([k, v]) => `<li><i class="k">${k}</i>${v}</li>`).join('')}<li class="ans">✅ ${L.ex.ans}</li></ol>
+      <div class="wctl"><button data-act="next">Próximo passo ▸</button><button class="alt" data-act="all">Mostrar tudo</button><button class="alt" data-act="reset">↺ Esconder</button></div>
+    </div></div>` : '';
+  return `<article class="lesson" id="${L.id}">
+    <header class="lh"><span class="lnum">${num}</span><div><small>${L.sub}</small><h3>${L.title}</h3>${L.when ? `<p>${L.when}</p>` : ''}</div></header>
+    <div class="lb">
+      ${right ? `<div class="two"><div style="display:grid;gap:16px">${left}</div>${right}</div>` : left}
+      ${L.after || ''}
+      ${L.steps ? `<div><p class="lab">🧭 Como usar, passo a passo</p><ol class="steps">${L.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>` : ''}
+      ${ex}
+      ${L.trap ? `<div class="trap"><b>⚠️ Pegadinha:</b> ${L.trap}</div>` : ''}
+      ${L.tip ? `<div class="tip"><b>🎯 Macete:</b> ${L.tip}</div>` : ''}
+    </div></article>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.wctl button'); if (!b) return;
+  const box = b.closest('.worked'), items = [...box.querySelectorAll('ol.ws li')], next = box.querySelector('[data-act=next]');
+  if (b.dataset.act === 'next') { const h = items.find(li => !li.classList.contains('on')); if (h) h.classList.add('on'); }
+  if (b.dataset.act === 'all') items.forEach(li => li.classList.add('on'));
+  if (b.dataset.act === 'reset') items.forEach(li => li.classList.remove('on'));
+  next.disabled = items.every(li => li.classList.contains('on'));
+});
+</script>
+
+<script>
+const GOLD = `<div class="gold"><h4>⭐ Dica de Ouro: resumo rápido para não errar na prova</h4><ol>
+<li><b>Circunferência × Círculo:</b> a circunferência é só a linha do contorno (bambolê, anel); o círculo é o contorno com o interior todo pintado (moeda, pizza) → lição 01.</li>
+<li><b>Raio e diâmetro:</b> o diâmetro é o dobro do raio: diâmetro = 2 · raio e raio = ${fr('diâmetro', '2')} → lições 02 e 03.</li>
+<li><b>Comprimento da circunferência:</b> comprimento = 2 · π · raio ou comprimento = diâmetro · π, com π (lê-se “pi”) ≈ 3,14, ou 3 se a questão avisar → lições 04 a 06.</li>
+<li><b>Relação de Euler:</b> vértices − arestas + faces = 2 → lições 07 e 08.</li>
+<li><b>Os 5 Poliedros Regulares (Sólidos de Platão):</b> Tetraedro (4 faces), Cubo (6), Octaedro (8), Dodecaedro (12) e Icosaedro (20) → lição 09.</li></ol></div>`;
+
+const LESSONS = [
+{ id:'l1', short:'Circunferência × Círculo', sub:'Geometria plana', title:'Circunferência ou círculo?', when:'A primeira coisa que a prova cobra: saber o nome certo de cada figura.',
+  idea:'A <b>circunferência</b> é só a <b>linha</b> que faz a volta, como um bambolê ou um anel. O <b>círculo</b> é essa linha <b>junto com toda a parte de dentro</b>, como uma moeda ou uma pizza.',
+  extra:`<div class="cmp"><div><h5>⭕ Circunferência</h5>só o contorno<br>bambolê · anel · aro da bicicleta · aliança</div><div><h5>🔵 Círculo</h5>contorno + interior<br>moeda · pizza · CD · tampa de panela</div></div>`,
+  fig:F.pair('Circunferência', 'Círculo', true), figcap:'Mesma borda: a diferença está no “recheio”',
+  steps:['Olhe para dentro da figura.','Se o interior está <b>vazio</b> (só a linha), é <b>circunferência</b>.','Se o interior está <b>pintado</b> ou é uma região cheia, é <b>círculo</b>.'],
+  ex:{ q:'Classifique cada objeto: um bambolê, uma moeda, uma aliança e uma pizza.',
+    steps:[['Bambolê:','só tem o aro, o meio é vazio → circunferência.'],['Moeda:','é toda cheia → círculo.'],['Aliança:','é um anel, só o contorno → circunferência.'],['Pizza:','tem toda a região de dentro → círculo.']],
+    ans:'Circunferência: bambolê e aliança · Círculo: moeda e pizza' },
+  tip:'Pense no bambolê: dá para passar por dentro dele porque o meio é vazio. Só a linha = <b>circunferência</b>.' },
+
+{ id:'l2', short:'Centro, raio, corda e diâmetro', sub:'Elementos da circunferência', title:'Os elementos: centro, raio, corda e diâmetro', when:'Para reconhecer cada segmento desenhado dentro da circunferência.',
+  idea:'Todos os pontos da circunferência ficam à <b>mesma distância</b> do centro. Essa distância é o raio.',
+  legend:[['Centro','o ponto bem no meio'],['Raio','liga o centro a um ponto da circunferência'],['Corda','liga dois pontos da circunferência'],['Diâmetro','a corda que passa pelo centro, a maior de todas']],
+  formula:'diâmetro = maior corda = 2 raios',
+  fig:F.circ({ r:'raio', chord:'corda' }), figcap:'Raio (laranja) e uma corda (verde)',
+  steps:['Veja onde o segmento <b>começa</b> e onde <b>termina</b>.','Do centro até a borda → <b>raio</b>.','De borda a borda <b>passando pelo centro</b> → <b>diâmetro</b>.','De borda a borda <b>sem passar pelo centro</b> → <b>corda</b>.'],
+  ex:{ q:'Na figura, OA e BC são dois segmentos. Como se chama cada um?', fig:F.circ({ q9:true, cname:'O' }),
+    steps:[['OA:','começa no centro O e vai até a borda (ponto A) → raio.'],['BC:','vai de um ponto da borda (B) a outro (C) e passa pelo centro → diâmetro.']],
+    ans:'OA é raio e BC é diâmetro' },
+  trap:'Todo diâmetro é uma corda, mas nem toda corda é diâmetro. Só é diâmetro se <b>passar pelo centro</b>.' },
+
+{ id:'l3', short:'Raio ↔ Diâmetro', sub:'Elementos da circunferência', title:'Do raio para o diâmetro e de volta', when:'Use sempre que a questão der um e pedir o outro, ou antes de usar uma fórmula.',
+  formula:`diâmetro = 2 · raio<br>raio = ${fr('diâmetro', '2')}`,
+  fig:F.circ({ d:'diâmetro' }), figcap:'O diâmetro é formado por 2 raios',
+  idea:'Um diâmetro é feito de <b>dois raios</b> em linha reta, um de cada lado do centro.',
+  steps:['Tem o raio e quer o diâmetro? <b>Multiplique por 2</b>.','Tem o diâmetro e quer o raio? <b>Divida por 2</b>.'],
+  ex:{ q:'Uma pizza grande tem 35 cm de diâmetro. Qual é o raio? E qual seria o diâmetro de uma pizza com raio de 14 cm?', fig:F.circ({ d:'diâmetro = 35 cm', fill:true }),
+    steps:[['Raio da 1ª pizza:',`raio = ${fr('35', '2')} = 17,5 cm`],['Diâmetro da 2ª:','diâmetro = 2 · 14 = 28 cm']],
+    ans:'Raio = 17,5 cm · Diâmetro = 28 cm' },
+  trap:'Leia com atenção se a questão deu o <b>raio</b> ou o <b>diâmetro</b>. Trocar um pelo outro dobra (ou corta pela metade) a resposta.' },
+
+{ id:'l4', short:'O número π', sub:'Comprimento da circunferência', title:'De onde vem o número π (pi)?', when:'Para entender por que o 3,14 aparece em todas as contas de circunferência.',
+  idea:'Pegue qualquer objeto redondo, meça o contorno e divida pelo diâmetro. O resultado é <b>sempre o mesmo número</b>, um pouco maior que 3. Esse número se chama <b>π</b> e vale aproximadamente <b>3,14</b>.',
+  formula:`π = ${fr('comprimento', 'diâmetro')} ≈ 3,14`,
+  legend:[['π','lê-se “pi”: um número fixo, que vale mais ou menos 3,14'],['comprimento','o tamanho do contorno da circunferência']],
+  extra:`<table class="tb"><tr><th>Objeto</th><th>Contorno</th><th>Diâmetro</th><th>Contorno ÷ diâmetro</th></tr>
+<tr><td>Tampa de pote</td><td>31,4 cm</td><td>10 cm</td><td>${fr('31,4', '10')} = 3,14</td></tr>
+<tr><td>Prato</td><td>78,5 cm</td><td>25 cm</td><td>${fr('78,5', '25')} = 3,14</td></tr>
+<tr><td>Roda</td><td>188,4 cm</td><td>60 cm</td><td>${fr('188,4', '60')} = 3,14</td></tr></table>`,
+  steps:['Use <b>π = 3,14</b> quando a questão não disser nada diferente.','Se a questão mandar usar <b>π = 3</b>, use 3: as contas ficam mais fáceis.'],
+  ex:{ q:'Uma lata tem contorno de 47,1 cm e diâmetro de 15 cm. Divida o contorno pelo diâmetro. Que número aparece?',
+    steps:[['Monto a divisão:',`${fr('47,1', '15')}`],['Calculo:','15 · 3 = 45 e sobram 2,1; 2,1 ÷ 15 = 0,14 → 3,14']],
+    ans:'3,14, que é o número π' },
+  tip:'O contorno é sempre “um pouco mais que 3 diâmetros”. Use isso para conferir se sua resposta faz sentido.' },
+
+{ id:'l5', short:'Calcular o contorno', sub:'Comprimento da circunferência', title:'Calcular o comprimento da circunferência', when:'Quando a questão pergunta o contorno, a borda, quanto de fita, cerca, tijolo… ou a distância de uma volta.',
+  flabel:'As duas fórmulas (dão o mesmo resultado)',
+  formula:'comprimento = 2 · π · raio<br>comprimento = diâmetro · π',
+  legend:[['1ª fórmula','use quando a questão der o raio'],['2ª fórmula','use quando a questão der o diâmetro'],['π','3,14 (ou 3, se a questão mandar)']],
+  fig:F.wheel({ r:'raio' }), figcap:'Uma volta da roda = 1 comprimento da circunferência',
+  steps:['Veja se a questão deu o <b>raio</b> ou o <b>diâmetro</b>.','Deu o raio → comprimento = 2 · π · raio. Deu o diâmetro → comprimento = diâmetro · π.','Troque π por 3,14 (ou 3) e multiplique.','Se pedir <b>várias voltas</b>, multiplique o resultado pelo número de voltas.'],
+  ex:{ q:'A roda de uma bicicleta tem raio de 35 cm. Usando π = 3,14, quanto a bicicleta anda em 1 volta da roda? E em 100 voltas?', fig:F.wheel({ r:'raio = 35 cm' }),
+    steps:[['Dado:','raio = 35 cm → comprimento = 2 · π · raio'],['1 volta:','comprimento = 2 · 3,14 · 35 = 6,28 · 35 = 219,8 cm'],['100 voltas:','219,8 · 100 = 21.980 cm'],['Em metros:',`${fr('21.980', '100')} = 219,8 m`]],
+    ans:'1 volta = 219,8 cm · 100 voltas = 219,8 m' },
+  trap:'Se der o diâmetro e você usar a fórmula do raio (2 · π · diâmetro), a resposta sai <b>o dobro</b> do certo.',
+  tip:'Para multiplicar por 3,14 com mais facilidade, faça “× 3” + “× 0,14” e some.' },
+
+{ id:'l6', short:'Achar raio ou diâmetro', sub:'Comprimento da circunferência', title:'Caminho de volta: conheço o contorno, quero o raio', when:'Quando a questão dá o comprimento (do arame, da fita, da borda) e pede o raio ou o diâmetro.',
+  formula:`diâmetro = ${fr('comprimento', 'π')}<br>raio = ${fr('comprimento', '2 · π')}`,
+  idea:'É a fórmula do comprimento “ao contrário”: em vez de multiplicar por π, <b>dividimos</b> por π.',
+  steps:['Escreva a fórmula normal: comprimento = diâmetro · π (ou comprimento = 2 · π · raio).','Coloque os números que você conhece.','Para descobrir o que falta, <b>divida</b> o comprimento pelo número que está multiplicando.'],
+  ex:{ q:'Com um arame de 94,2 cm, um artesão fez uma argola redonda. Usando π = 3,14, qual é o diâmetro e qual é o raio da argola?', fig:F.circ({ r:'raio = ?' }),
+    steps:[['Fórmula:','94,2 = diâmetro · 3,14'],['Descubro o diâmetro:',`diâmetro = ${fr('94,2', '3,14')} = 30 cm`],['Raio:',`raio = ${fr('30', '2')} = 15 cm`],['Confiro:','2 · 3,14 · 15 = 94,2 ✔']],
+    ans:'Diâmetro = 30 cm e raio = 15 cm' },
+  tip:'Dividir por 3,14 fica fácil se você tirar a vírgula dos dois números: 94,2 ÷ 3,14 = 9420 ÷ 314 = 30.' },
+
+{ id:'l7', short:'Poliedros: F, A e V', sub:'Geometria espacial', title:'Poliedros, corpos redondos e seus elementos', when:'Para separar os sólidos e contar faces, arestas e vértices.',
+  idea:'<b>Poliedros</b> são sólidos formados só por partes <b>planas</b> (polígonos): eles não rolam. Sólidos com parte <b>curva</b> (esfera, cilindro e cone) são <b>corpos redondos</b>.',
+  legend:[['Faces','as “paredes” planas'],['Arestas','as “quinas”, onde duas faces se encontram'],['Vértices','as “pontas”, onde as arestas se encontram']],
+  fig:F.cube({ labels:true }), figcap:'Cubo: 8 vértices, 12 arestas e 6 faces',
+  after:`<div><p class="lab">🧊 Poliedros × corpos redondos</p><div class="cmp"><div><h5>Poliedros (não rolam)</h5>${F.lineup([[F.IN.prism(3), 'prisma'], [F.IN.pyr(4), 'pirâmide']])}</div><div><h5>Corpos redondos (rolam)</h5>${F.lineup([[F.IN.cyl(), 'cilindro'], [F.IN.cone(), 'cone'], [F.IN.sph(), 'esfera']])}</div></div></div>
+  <div><p class="lab">🔢 Contar sem errar (use o número de lados da base)</p><table class="tb"><tr><th></th><th>Faces</th><th>Vértices</th><th>Arestas</th><th>Exemplo: base de 6 lados</th></tr>
+  <tr><th>Prisma</th><td>lados + 2</td><td>2 · lados</td><td>3 · lados</td><td>8 faces · 12 vértices · 18 arestas</td></tr>
+  <tr><th>Pirâmide</th><td>lados + 1</td><td>lados + 1</td><td>2 · lados</td><td>7 faces · 7 vértices · 12 arestas</td></tr></table></div>`,
+  steps:['Faces: conte as bases e depois as faces laterais.','Vértices: conte as pontas de baixo e as de cima (na pirâmide, só 1 em cima).','Arestas: conte as da base, as do topo e as que “sobem”.'],
+  ex:{ q:'Quantas faces, vértices e arestas tem uma pirâmide de base quadrada?', fig:F.pyr(4),
+    steps:[['Faces:','1 base quadrada + 4 triângulos laterais = 5'],['Vértices:','4 na base + 1 no topo = 5'],['Arestas:','4 na base + 4 que sobem até o topo = 8']],
+    ans:'5 faces, 5 vértices e 8 arestas' },
+  trap:'O <b>cone</b> tem uma ponta, mas tem superfície curva: <b>não</b> é poliedro.' },
+
+{ id:'l8', short:'Relação de Euler', sub:'Geometria espacial', title:'A Relação de Euler', when:'Quando a questão dá dois dos três números (V, A, F) e pede o terceiro.',
+  formula:'vértices − arestas + faces = 2',
+  fig:F.prism(5, 'prisma pentagonal'),
+  idea:'Em todo poliedro convexo (sem “buracos” nem partes para dentro), vértices <b>menos</b> arestas <b>mais</b> faces dá sempre <b>2</b>. Confira no cubo: 8 − 12 + 6 = 2.',
+  steps:['Escreva a relação: vértices − arestas + faces = 2.','Troque as palavras que você conhece pelos números.','Junte os números que já estão do mesmo lado.','Descubra o número que falta: “quanto preciso tirar ou somar para dar 2?”.'],
+  ex:{ q:'Um prisma de base pentagonal tem 10 vértices e 7 faces. Quantas arestas ele tem?', fig:F.prism(5),
+    steps:[['Relação:','vértices − arestas + faces = 2'],['Substituo:','10 − arestas + 7 = 2'],['Junto os números:','17 − arestas = 2'],['Penso:','17 menos quanto dá 2? arestas = 17 − 2 = 15'],['Confiro:','10 − 15 + 7 = 2 ✔']],
+    ans:'15 arestas' },
+  trap:'Em “17 − arestas = 2”, a resposta é 17 − 2 = 15, e <b>não</b> 17 + 2 = 19. Sempre confira colocando o número de volta na fórmula.',
+  tip:'Outra forma da mesma relação: <b>vértices + faces = arestas + 2</b>. Somando vértices e faces, o resultado é sempre 2 a mais que as arestas.' },
+
+{ id:'l9', short:'Sólidos de Platão', sub:'Poliedros regulares', title:'Os 5 Poliedros Regulares (Sólidos de Platão)', when:'Questões de associação e de contar elementos dos poliedros regulares.',
+  idea:'Um poliedro é <b>regular</b> quando todas as faces são <b>polígonos regulares iguais</b> e de cada vértice sai o mesmo número de arestas. Só existem <b>5</b> deles.',
+  extra:`<table class="tb"><tr><th>Poliedro</th><th>Formato da face</th><th>Faces</th><th>Arestas</th><th>Vértices</th></tr>
+<tr><td><b>Tetraedro</b></td><td>triângulo</td><td>4</td><td>6</td><td>4</td></tr>
+<tr><td><b>Hexaedro (cubo)</b></td><td>quadrado</td><td>6</td><td>12</td><td>8</td></tr>
+<tr><td><b>Octaedro</b></td><td>triângulo</td><td>8</td><td>12</td><td>6</td></tr>
+<tr><td><b>Dodecaedro</b></td><td>pentágono</td><td>12</td><td>30</td><td>20</td></tr>
+<tr><td><b>Icosaedro</b></td><td>triângulo</td><td>20</td><td>30</td><td>12</td></tr></table>`,
+  fig:F.lineup([[F.IN.pyr(3), 'tetraedro'], [F.IN.cube(), 'cubo']]),
+  steps:['O nome diz o número de faces: <b>tetra</b> = 4, <b>hexa</b> = 6, <b>octa</b> = 8, <b>dodeca</b> = 12, <b>icosa</b> = 20.','Para achar as arestas pelas faces: multiplique o número de faces pelos lados de cada face e <b>divida por 2</b> (cada aresta é dividida por duas faces).','Para achar os vértices, use Euler.'],
+  ex:{ q:'Um dodecaedro regular tem 12 faces, e cada uma é um pentágono. Quantas arestas e quantos vértices ele tem?',
+    steps:[['Lados de todas as faces:','12 faces · 5 lados = 60'],['Cada aresta é contada 2 vezes:',`arestas = ${fr('60', '2')} = 30`],['Euler:','vértices − 30 + 12 = 2 → vértices − 18 = 2 → vértices = 20']],
+    ans:'30 arestas e 20 vértices' },
+  tip:`Fórmula das arestas: arestas = ${fr('faces · lados de cada face', '2')}. Vale para qualquer poliedro cujas faces são todas iguais.` }
+];
+</script>
+<script>
+const C1 = 'Círculo e Circunferência', C2 = 'Comprimento da Circunferência', P1 = 'Poliedros e Euler', P2 = 'Sólidos de Platão';
+const Q = [
+// ----- Círculo e circunferência -----
+{t:C1,lv:'F',rz:'Reconhecer figuras',q:'Observe as duas figuras desenhadas no quadro pelo professor. Qual alternativa identifica corretamente cada uma?',fig:F.pair(),o:['Figura I é um círculo e Figura II é uma circunferência.','Figura I é uma circunferência e Figura II é um círculo.','Ambas são circunferências sem região interna.','Ambas são quadrados de lados arredondados.'],a:1,h:'Qual delas tem o interior pintado?',e:'A Figura I mostra só a linha do contorno: <b>circunferência</b>. A Figura II tem o interior preenchido: <b>círculo</b>.'},
+{t:C1,lv:'F',rz:'Diâmetro → raio',q:'Um relógio de parede redondo tem diâmetro de 34 cm. Qual é a medida do raio?',fig:F.circ({d:'diâmetro = 34 cm'}),o:['17 cm','34 cm','51 cm','68 cm'],a:0,h:'O raio é a metade do diâmetro.',e:`raio = ${fr('diâmetro','2')} = ${fr('34','2')} = <b>17 cm</b>.`},
+{t:C1,lv:'F',rz:'Raio → diâmetro',q:'Uma bandeja redonda tem raio de 9 cm. Qual é o diâmetro?',fig:F.circ({r:'raio = 9 cm',fill:true}),o:['4,5 cm','9 cm','18 cm','27 cm'],a:2,h:'O diâmetro é o dobro do raio.',e:'diâmetro = 2 · raio = 2 · 9 = <b>18 cm</b>. A opção 4,5 cm é a metade, que seria o caminho contrário.'},
+{t:C1,lv:'F',rz:'Identificar segmentos',q:'Observe a circunferência de centro O e identifique os segmentos OA e BC:',fig:F.circ({q9:true,cname:'O'}),o:['OA é o diâmetro e BC é o raio.','OA é o raio e BC é o diâmetro.','Ambos representam o centro da figura.','OA é o comprimento e BC é a área.'],a:1,h:'Onde começa e onde termina cada segmento?',e:'OA liga o centro à borda: <b>raio</b>. BC atravessa o centro, de um ponto da borda a outro: <b>diâmetro</b>.'},
+{t:C1,lv:'F',rz:'Identificar segmentos',q:'O segmento verde liga dois pontos da circunferência e <b>não</b> passa pelo centro. Como ele se chama?',fig:F.circ({chord:'?'}),o:['Raio','Diâmetro','Corda','Centro'],a:2,h:'Releia a lição 02.',e:'Segmento de borda a borda que não passa pelo centro é uma <b>corda</b>. Se passasse pelo centro, seria um diâmetro.'},
+{t:C1,lv:'F',rz:'Situação do dia a dia',q:'Qual destes objetos lembra uma <b>circunferência</b> (só o contorno)?',o:['Uma moeda','Uma pizza','Um bambolê','Uma tampa de panela'],a:2,h:'Qual deles é vazio por dentro?',e:'O <b>bambolê</b> é só o aro, com o meio vazio. Moeda, pizza e tampa são cheias: lembram círculos.'},
+{t:C1,lv:'M',rz:'Conceito',q:'Qual é a <b>maior corda</b> que pode ser desenhada em uma circunferência?',o:['O raio','O diâmetro','Todas as cordas têm o mesmo tamanho','O contorno da circunferência'],a:1,h:'Qual corda passa pelo centro?',e:'O <b>diâmetro</b> é a maior corda, porque atravessa a circunferência passando pelo centro. O raio nem é corda, pois começa no centro.'},
+// ----- Comprimento -----
+{t:C2,lv:'F',rz:'Fórmula com raio',q:'Uma mesa redonda tem raio de 60 cm. Usando π = 3,14 e a fórmula comprimento = 2 · π · raio, qual é o contorno do tampo?',fig:F.circ({r:'raio = 60 cm'}),o:['188,4 cm','314,0 cm','376,8 cm','753,6 cm'],a:2,h:'Multiplique 2 · 3,14 primeiro.',e:'Comprimento = 2 · 3,14 · 60 = 6,28 · 60 = <b>376,8 cm</b>.'},
+{t:C2,lv:'F',rz:'Fórmula com diâmetro',q:'Um canteiro de flores tem formato de circunferência com diâmetro de 15 m. Com π = 3,14, quantos metros de tijolos são necessários para contornar a borda?',fig:F.circ({d:'diâmetro = 15 m'}),o:['23,55 m','47,10 m','75,00 m','94,20 m'],a:1,h:'Foi dado o diâmetro: comprimento = diâmetro · π.',e:'Comprimento = 15 · 3,14 = <b>47,10 m</b>.'},
+{t:C2,lv:'F',rz:'π = 3',q:'Uma pizza tem 40 cm de diâmetro. Usando π = 3, qual é o comprimento da borda?',fig:F.circ({d:'diâmetro = 40 cm',fill:true}),o:['60 cm','120 cm','240 cm','1.200 cm'],a:1,h:'comprimento = diâmetro · π.',e:'Comprimento = 40 · 3 = <b>120 cm</b>.'},
+{t:C2,lv:'F',rz:'Várias voltas',q:'Uma roda-gigante tem raio de 10 m. Com π = 3,14, qual é a distância percorrida por uma cabine em exatamente 2 voltas?',fig:F.wheel({r:'raio = 10 m'}),o:['31,4 m','62,8 m','94,2 m','125,6 m'],a:3,h:'Calcule 1 volta e depois multiplique por 2.',e:'1 volta: 2 · 3,14 · 10 = 62,8 m. 2 voltas: 2 · 62,8 = <b>125,6 m</b>. A opção 62,8 m é só uma volta.'},
+{t:C2,lv:'M',rz:'Várias voltas',q:'Uma pista circular de caminhada tem diâmetro de 100 m. Com π = 3,14, quantos metros uma pessoa caminha em 3 voltas?',fig:F.circ({d:'diâmetro = 100 m'}),o:['314 m','628 m','942 m','1.884 m'],a:2,h:'Foi dado o diâmetro: comprimento = diâmetro · π. Depois, × 3.',e:'1 volta: 100 · 3,14 = 314 m. 3 voltas: 3 · 314 = <b>942 m</b>.'},
+{t:C2,lv:'M',rz:'Voltas + conversão',q:'A roda de uma bicicleta tem raio de 30 cm. Com π = 3,14, quantos <b>metros</b> a bicicleta anda em 10 voltas da roda?',fig:F.wheel({r:'raio = 30 cm'}),o:['18,84 m','9,42 m','188,4 m','37,68 m'],a:0,h:'Calcule em cm e no final divida por 100.',e:`1 volta: 2 · 3,14 · 30 = 188,4 cm. 10 voltas: 1.884 cm. Em metros: ${fr('1.884','100')} = <b>18,84 m</b>.`},
+{t:C2,lv:'M',rz:'Achar o raio',q:'Uma argola metálica foi feita com um fio de 31,4 cm. Com π = 3,14, qual é o raio da argola?',fig:F.circ({r:'raio = ?'}),o:['5 cm','10 cm','15 cm','20 cm'],a:0,h:'31,4 = 2 · 3,14 · raio.',e:`31,4 = 6,28 · raio → raio = ${fr('31,4','6,28')} = <b>5 cm</b>.`},
+{t:C2,lv:'M',rz:'Achar o diâmetro',q:'Um disco decorativo tem contorno de 45 cm. Usando π = 3, qual é o diâmetro?',fig:F.circ({d:'diâmetro = ?'}),o:['7,5 cm','15,0 cm','22,5 cm','30,0 cm'],a:1,h:'45 = diâmetro · 3.',e:`diâmetro = ${fr('45','3')} = <b>15 cm</b>.`},
+{t:C2,lv:'M',rz:'Achar o diâmetro',q:'Uma cerca circular tem 62,8 m de comprimento. Com π = 3,14, qual é o diâmetro do terreno cercado?',o:['10 m','20 m','31,4 m','197,2 m'],a:1,h:'diâmetro = comprimento ÷ π.',e:`diâmetro = ${fr('62,8','3,14')} = <b>20 m</b>. Confira: 20 · 3,14 = 62,8 ✔.`},
+{t:C2,lv:'M',rz:'Achar o erro',q:'Para achar o contorno de um círculo de <b>diâmetro</b> 20 cm, um aluno fez 2 · 3,14 · 20 = 125,6 cm. O que aconteceu?',o:['Ele acertou.','Usou o diâmetro no lugar do raio; o certo é 62,8 cm.','Deveria usar π = 3 e achar 60 cm.','Deveria somar 20 + 3,14 = 23,14 cm.'],a:1,h:'A fórmula 2 · π · raio pede o raio, e não o diâmetro.',e:'Com diâmetro 20, o raio é 10. Certo: 2 · 3,14 · 10 = 20 · 3,14 = <b>62,8 cm</b>. O aluno achou o dobro.'},
+{t:C2,lv:'M',rz:'Conceito de π',q:'Ao dividir o comprimento de <b>qualquer</b> circunferência pelo seu diâmetro, obtemos sempre aproximadamente:',o:['2','3,14','6,28','o valor do raio'],a:1,h:'Releia a lição 04.',e:`${fr('comprimento','diâmetro')} = π ≈ <b>3,14</b>, para qualquer tamanho de circunferência.`},
+{t:C2,lv:'D',rz:'Quantas voltas?',q:'Uma pista circular tem raio de 50 m. Com π = 3,14, quantas voltas completas uma atleta precisa dar para correr 1.570 m?',o:['3 voltas','5 voltas','10 voltas','50 voltas'],a:1,h:'Ache o comprimento de 1 volta e divida.',e:`1 volta: 2 · 3,14 · 50 = 314 m. Voltas: ${fr('1.570','314')} = <b>5</b>.`},
+{t:C2,lv:'D',rz:'Comparar',q:'A roda A tem <b>raio</b> de 20 cm e a roda B tem <b>diâmetro</b> de 50 cm. Usando π = 3, qual roda tem o maior contorno e por quantos centímetros?',o:['A, por 30 cm','B, por 30 cm','São iguais','B, por 90 cm'],a:1,h:'Calcule as duas, cada uma com a fórmula certa.',e:'Roda A: 2 · 3 · 20 = 120 cm. Roda B: 50 · 3 = 150 cm. <b>B é maior por 30 cm</b>.'},
+// ----- Poliedros e Euler -----
+{t:P1,lv:'F',rz:'Poliedro × corpo redondo',q:'Entre os quatro sólidos desenhados, qual <b>não</b> é um poliedro (é um corpo redondo)?',fig:F.lineup([[F.IN.cube(),'(I)'],[F.IN.pyr(5),'(II)'],[F.IN.cone(),'(III)'],[F.IN.prism(3),'(IV)']]),wide:true,o:['Sólido (I)','Sólido (II)','Sólido (III)','Sólido (IV)'],a:2,h:'Qual deles tem superfície curva?',e:'O Sólido (III) é um <b>cone</b>: tem superfície curva, por isso é corpo redondo e não poliedro.'},
+{t:P1,lv:'F',rz:'Poliedro × corpo redondo',q:'Qual grupo tem <b>apenas</b> corpos redondos?',fig:F.lineup([[F.IN.cyl(),'cilindro'],[F.IN.cone(),'cone'],[F.IN.sph(),'esfera']]),wide:true,o:['Cubo, cone e esfera','Cilindro, cone e esfera','Pirâmide, prisma e cilindro','Esfera, cubo e tetraedro'],a:1,h:'Quais sólidos rolam?',e:'<b>Cilindro, cone e esfera</b> têm partes curvas. Cubo, pirâmide, prisma e tetraedro são poliedros.'},
+{t:P1,lv:'F',rz:'Contar elementos',q:'Um dado comum tem formato de cubo. Quantas <b>arestas</b> ele tem?',fig:F.cube(),o:['6','8','12','24'],a:2,h:'Conte as quinas: 4 em cima, 4 embaixo e 4 em pé.',e:'4 + 4 + 4 = <b>12 arestas</b>. O 6 são as faces e o 8 são os vértices.'},
+{t:P1,lv:'F',rz:'Contar elementos',q:'Quantas <b>arestas</b> tem uma pirâmide de base quadrada?',fig:F.pyr(4),o:['4','5','8','10'],a:2,h:'Arestas da base + arestas que sobem.',e:'4 arestas na base + 4 que sobem até a ponta = <b>8</b>.'},
+{t:P1,lv:'F',rz:'Contar elementos',q:'Quantas <b>faces</b> tem um prisma de base pentagonal?',fig:F.prism(5),o:['5','7','10','15'],a:1,h:'2 bases + faces laterais.',e:'2 bases + 5 retângulos laterais = <b>7 faces</b> (F = n + 2).'},
+{t:P1,lv:'F',rz:'Euler: achar A',q:'O prisma de base triangular tem 5 faces e 6 vértices. Pela Relação de Euler, quantas arestas ele tem?',fig:F.prism(3),o:['7','8','9','11'],a:2,h:'vértices − arestas + faces = 2 → 6 − arestas + 5 = 2.',e:'6 − arestas + 5 = 2 → 11 − arestas = 2 → <b>9 arestas</b>.'},
+{t:P1,lv:'F',rz:'Euler: achar V',q:'Uma caixa de presente em forma de prisma hexagonal tem 8 faces e 18 arestas. Quantos vértices ela tem?',fig:F.prism(6),o:['10','12','14','16'],a:1,h:'vértices − 18 + 8 = 2.',e:'vértices − 18 + 8 = 2 → vértices − 10 = 2 → <b>12 vértices</b>.'},
+{t:P1,lv:'F',rz:'Euler: achar F',q:'Uma barraca tem formato de pirâmide de base pentagonal, com 6 vértices e 10 arestas. Quantas faces ela tem?',fig:F.pyr(5),o:['5','6','7','8'],a:1,h:'6 − 10 + faces = 2.',e:'6 − 10 + faces = 2 → −4 + faces = 2 → <b>6 faces</b> (1 base + 5 triângulos).'},
+{t:P1,lv:'M',rz:'Euler: achar V',q:'Um sólido foi formado colocando uma pirâmide quadrangular em cima de um cubo, como uma casinha. Ele tem 9 faces e 16 arestas. Quantos vértices ele tem?',o:['8','9','10','11'],a:1,h:'vértices − 16 + 9 = 2.',e:'vértices − 16 + 9 = 2 → vértices − 7 = 2 → <b>9 vértices</b> (8 do cubo + 1 do telhado).'},
+{t:P1,lv:'M',rz:'Euler: achar A',q:'Um octaedro tem 8 faces e 6 vértices. Quantas arestas ele tem?',o:['10','12','14','16'],a:1,h:'6 − arestas + 8 = 2.',e:'14 − arestas = 2 → <b>12 arestas</b>.'},
+{t:P1,lv:'M',rz:'Euler: achar V',q:'Uma bola de futebol clássica lembra um poliedro com 32 faces (12 pentágonos e 20 hexágonos) e 90 arestas. Quantos vértices ele tem?',o:['56','58','60','62'],a:2,h:'vértices − 90 + 32 = 2.',e:'vértices − 58 = 2 → <b>60 vértices</b>.'},
+{t:P1,lv:'M',rz:'Verificar',q:'Um aluno contou 10 vértices, 15 arestas e 7 faces em um poliedro convexo. A contagem obedece à Relação de Euler?',o:['Sim, porque 10 − 15 + 7 = 2.','Não, porque 10 + 15 + 7 = 32.','Não, porque 15 − 10 + 7 = 12.','A relação só vale para cubos.'],a:0,h:'Coloque os números em vértices − arestas + faces.',e:'10 − 15 + 7 = <b>2</b> ✔. (É um prisma pentagonal.) A relação vale para todos os poliedros convexos.'},
+{t:P1,lv:'D',rz:'Encontrar o impossível',q:'Qual destas contagens <b>não pode</b> ser de um poliedro convexo?',o:['6 vértices, 9 arestas e 5 faces','5 vértices, 8 arestas e 5 faces','8 vértices, 12 arestas e 6 faces','6 vértices, 9 arestas e 6 faces'],a:3,h:'Teste vértices − arestas + faces em cada uma.',e:'6 − 9 + 5 = 2 ✔; 5 − 8 + 5 = 2 ✔; 8 − 12 + 6 = 2 ✔; <b>6 − 9 + 6 = 3</b> ✘. A última não obedece a Euler.'},
+{t:P1,lv:'D',rz:'Euler + figura',q:'Uma pirâmide de base hexagonal tem 7 vértices e 7 faces. Quantas arestas ela tem?',fig:F.pyr(6),o:['10','12','14','16'],a:1,h:'7 − arestas + 7 = 2.',e:'14 − arestas = 2 → <b>12 arestas</b>. Confere com a contagem: 6 na base + 6 que sobem.'},
+// ----- Sólidos de Platão -----
+{t:P2,lv:'F',rz:'Contar elementos',q:'O sólido abaixo é um tetraedro regular. Quantas faces, arestas e vértices ele tem?',fig:F.pyr(3),o:['4 faces, 6 arestas e 4 vértices','4 faces, 4 arestas e 6 vértices','6 faces, 12 arestas e 8 vértices','8 faces, 12 arestas e 6 vértices'],a:0,h:'“Tetra” = 4.',e:'O tetraedro tem <b>4 faces</b> triangulares, <b>6 arestas</b> e <b>4 vértices</b>.'},
+{t:P2,lv:'F',rz:'Nome × faces',q:'Qual poliedro regular tem <b>20 faces</b> triangulares?',o:['Tetraedro','Octaedro','Dodecaedro','Icosaedro'],a:3,h:'“Icosa” = 20.',e:'<b>Icosaedro</b>: 20 faces, 30 arestas e 12 vértices.'},
+{t:P2,lv:'F',rz:'Formato das faces',q:'As faces de um cubo (hexaedro regular) são:',o:['triângulos','quadrados','pentágonos','hexágonos'],a:1,h:'Pense num dado.',e:'O cubo tem 6 faces <b>quadradas</b>. “Hexa” (6) é o número de faces, não o formato delas.'},
+{t:P2,lv:'M',rz:'Associação',q:'Associe:<br>(1) Tetraedro &nbsp; (2) Octaedro &nbsp; (3) Dodecaedro<br>( ) formado por 8 triângulos<br>( ) formado por 12 pentágonos<br>( ) formado por 4 triângulos<br>A sequência correta, de cima para baixo, é:',o:['2 − 3 − 1','1 − 2 − 3','3 − 1 − 2','2 − 1 − 3'],a:0,h:'Octa = 8, dodeca = 12, tetra = 4.',e:'8 triângulos = (2) Octaedro; 12 pentágonos = (3) Dodecaedro; 4 triângulos = (1) Tetraedro → <b>2 − 3 − 1</b>.'},
+{t:P2,lv:'M',rz:'Situação do dia a dia',q:'Em uma oficina, um grupo montou um dodecaedro regular (12 faces e 20 vértices) com palitos, um palito para cada aresta. Quantos palitos foram usados?',o:['24','28','30','32'],a:2,h:'Cada palito é uma aresta: use Euler.',e:'20 − arestas + 12 = 2 → 32 − arestas = 2 → <b>30 arestas, ou seja, 30 palitos</b>.'},
+{t:P2,lv:'D',rz:'Arestas pelas faces',q:'Um octaedro regular tem 8 faces, todas triangulares. Sem usar Euler, quantas arestas ele tem?',o:['12','24','8','6'],a:0,h:'Some os lados de todas as faces e divida por 2.',e:`8 · 3 = 24 lados. Cada aresta é contada por 2 faces: arestas = ${fr('24','2')} = <b>12</b>. Quem marca 24 esquece de dividir por 2.`}
+];
+</script>
+
+<script>
+// ===== Navegação e questões =====
+function go(v, part) {
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === v));
+  if (part) sub(part);
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', v === 'home' ? b.dataset.v === 'home' : b.dataset.v === (part || CUR)));
+  window.scrollTo({ top: 0 });
+}
+let CUR = 'teo';
+function sub(part) {
+  CUR = part;
+  document.getElementById('mat-teo').style.display = part === 'teo' ? '' : 'none';
+  document.getElementById('mat-qst').style.display = part === 'qst' ? '' : 'none';
+  document.getElementById('st-teo').classList.toggle('on', part === 'teo');
+  document.getElementById('st-qst').classList.toggle('on', part === 'qst');
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === part));
+}
+const ST = {}; const V = { topic: '', lv: '', order: null, onlyWrong: false, wrong: null };
+const LV = { F: 'Fácil', M: 'Médio', D: 'Desafio' };
+function buildQuiz() {
+  const topics = [...new Set(Q.map(q => q.t))], root = document.getElementById('mat-qst');
+  root.innerHTML = `<div class="qbar">
+      <select id="tp"><option value="">Todos os assuntos</option>${topics.map(t => `<option>${t}</option>`).join('')}</select>
+      <select id="lv"><option value="">Todos os níveis</option><option value="F">Fácil</option><option value="M">Médio</option><option value="D">Desafio</option></select>
+      <button id="mix">🔀 Embaralhar</button><button id="wr">↺ Só as erradas</button><button id="rs">Recomeçar</button>
+      <div class="prog"><div class="bar"><i id="bar"></i></div><small id="pt"></small></div><span class="score" id="sc"></span></div>
+    <div id="list"></div><div class="result" id="res"></div>`;
+  root.querySelector('#tp').onchange = e => { V.topic = e.target.value; render(); };
+  root.querySelector('#lv').onchange = e => { V.lv = e.target.value; render(); };
+  root.querySelector('#mix').onclick = () => { V.order = Q.map((_, i) => i).sort(() => Math.random() - .5); render(); };
+  root.querySelector('#wr').onclick = e => {
+    V.onlyWrong = !V.onlyWrong; e.target.classList.toggle('pri', V.onlyWrong);
+    if (V.onlyWrong) { V.wrong = new Set(Object.keys(ST).map(Number).filter(k => ST[k] !== Q[k].a)); V.wrong.forEach(k => delete ST[k]); } else V.wrong = null;
+    render();
+  };
+  root.querySelector('#rs').onclick = () => { for (const k in ST) delete ST[k]; V.onlyWrong = false; V.wrong = null; V.order = null; root.querySelector('#wr').classList.remove('pri'); render(); };
+  render();
+}
+function visible() {
+  let idx = V.order || Q.map((_, i) => i);
+  idx = idx.filter(i => (!V.topic || Q[i].t === V.topic) && (!V.lv || Q[i].lv === V.lv));
+  if (V.onlyWrong && V.wrong) idx = idx.filter(i => V.wrong.has(i));
+  return idx;
+}
+function render() {
+  const idx = visible(), list = document.getElementById('list');
+  list.innerHTML = idx.length ? idx.map((i, k) => card(i, k + 1)).join('') : `<div class="q">Nenhuma questão aqui. ${V.onlyWrong ? 'Você não tem erros pendentes! 🎉' : ''}</div>`;
+  idx.forEach(i => {
+    const el = document.getElementById('q' + i);
+    el.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (i in ST) return; ST[i] = +b.dataset.o; paint(i); stats(); });
+    el.querySelector('.hintbtn').onclick = () => el.querySelector('.hint').classList.toggle('on');
+    if (i in ST) paint(i);
+  });
+  stats();
+}
+function card(i, n) {
+  const q = Q[i];
+  return `<article class="q" id="q${i}">
+    <div class="meta"><span>${q.t}</span><span class="lv-${q.lv}">${LV[q.lv]}</span><span class="rz">🧠 ${q.rz}</span></div>
+    <div class="stem"><b class="n">${n}.</b>${q.q}</div>
+    ${q.fig ? `<div class="fig${q.wide ? ' wide' : ''}">${q.fig}</div>` : ''}
+    <div class="opts">${q.o.map((o, j) => `<button class="opt" data-o="${j}"><span class="L">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>
+    <button class="hintbtn">💡 Preciso de uma dica</button><div class="hint">${q.h}</div><div class="expl"></div></article>`;
+}
+function paint(i) {
+  const q = Q[i], j = ST[i], el = document.getElementById('q' + i);
+  el.querySelectorAll('.opt').forEach(b => { const o = +b.dataset.o; b.disabled = true; if (o === q.a) b.classList.add('right'); else if (o === j) b.classList.add('wrong'); });
+  const ok = j === q.a, ex = el.querySelector('.expl');
+  ex.innerHTML = `<div class="verdict ${ok ? 'ok' : 'no'}">${ok ? '✅ Acertou!' : `❌ Não foi dessa vez. Resposta: (${'ABCD'[q.a]})`}</div><div>${q.e}</div>`;
+  ex.classList.add('on');
+}
+function stats() {
+  const idx = visible(), done = idx.filter(i => i in ST), right = done.filter(i => ST[i] === Q[i].a);
+  document.getElementById('bar').style.width = (idx.length ? done.length / idx.length * 100 : 0) + '%';
+  document.getElementById('pt').textContent = `${done.length} de ${idx.length} respondidas`;
+  document.getElementById('sc').textContent = `${right.length} ✔ · ${done.length - right.length} ✘`;
+  const res = document.getElementById('res');
+  if (idx.length && done.length === idx.length) {
+    const p = right.length / idx.length, by = {};
+    idx.forEach(i => { const t = Q[i].t; by[t] = by[t] || [0, 0]; by[t][1]++; if (ST[i] === Q[i].a) by[t][0]++; });
+    const msg = p >= .8 ? 'Excelente! Você está pronto(a) para a prova. 🏆' : p >= .5 ? 'Bom caminho! Revise os assuntos marcados e refaça as erradas. 💪' : 'Volte à teoria, releia a Dica de Ouro e tente de novo. 📘';
+    res.innerHTML = `<h3>Nota ${(p * 10).toFixed(1).replace('.', ',')}</h3><p>${right.length} acertos em ${idx.length} questões. ${msg}</p>
+      <div class="bytopic">${Object.entries(by).map(([t, [a, n]]) => `<div><b>${t}</b><br>${a}/${n} ${a === n ? '🌟' : a / n >= .5 ? '👍' : '⚠️ revisar'}</div>`).join('')}</div>`;
+    res.classList.add('on');
+  } else res.classList.remove('on');
+}
+
+document.getElementById('heroArt').innerHTML = F.lineup([[F.IN.cube(), 'Cubo'], [F.IN.pyr(4), 'Pirâmide']]).replace('<svg ', '<svg style="margin-bottom:-8px" ') + F.pair('Circunferência', 'Círculo', true);
+document.getElementById('mat-teo').innerHTML = GOLD + `<nav class="toc">${LESSONS.map((L, i) => `<a href="#${L.id}"><b>${String(i + 1).padStart(2, '0')}</b>${L.short}</a>`).join('')}</nav>` + LESSONS.map((L, i) => lesson(L, i + 1)).join('');
+document.getElementById('cntL').textContent = LESSONS.length;
+document.getElementById('cntQ').textContent = Q.length;
+buildQuiz();
+</script>
+</body>
+</html>
